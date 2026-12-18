@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reaper-grok-mcp"
+version = "0.1.0"
+description = "Local MCP server that lets Grok Bot control REAPER through a zero-dependency Lua ReaScript bridge."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "reaper-grok-mcp contributors" }]
+keywords = ["mcp", "reaper", "daw", "grok", "midi", "vst"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2"]
+
+[project.scripts]
+reaper-grok-mcp = "reaper_grok_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Datum7113/reaper-grok-mcp"
+Source = "https://github.com/Datum7113/reaper-grok-mcp"
+Repository = "https://github.com/Datum7113/reaper-grok-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reaper_grok_mcp = ["lua/reaper_bridge.lua"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
